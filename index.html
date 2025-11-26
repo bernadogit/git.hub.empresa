@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Empresas - Conectando Oportunidades</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --text: #e2e8f0;
+            --text-light: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--darker);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Fundo com elementos temáticos flutuantes */
+        .floating-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        .element-1 { top: 10%; left: 5%; animation-delay: 0s; animation-duration: 25s; }
+        .element-2 { top: 70%; left: 80%; animation-delay: 2s; animation-duration: 30s; }
+        .element-3 { top: 40%; left: 90%; animation-delay: 5s; animation-duration: 20s; }
+        .element-4 { top: 80%; left: 10%; animation-delay: 7s; animation-duration: 35s; }
+        .element-5 { top: 20%; left: 70%; animation-delay: 10s; animation-duration: 28s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, 30px) rotate(5deg); }
+            50% { transform: translate(40px, 10px) rotate(0deg); }
+            75% { transform: translate(20px, -20px) rotate(-5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        /* Partículas animadas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(16, 185, 129, 0.3);
+            border-radius: 50%;
+            animation: particle-float 15s infinite linear;
+        }
+
+        @keyframes particle-float {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(2, 6, 23, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        /* Container principal do formulário */
+        .form-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .form-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+        }
+
+        .form-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--light);
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Estilos do formulário */
+        .form-group {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .form-select {
+            cursor: pointer;
+        }
+
+        /* Checkbox e Radio */
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .checkbox-label,
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .checkbox-input,
+        .radio-input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary);
+        }
+
+        /* Seções do formulário */
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            font-size: 1.1rem;
+        }
+
+        /* Botões */
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Benefícios */
+        .benefits-section {
+            background: rgba(16, 185, 129, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .benefits-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .benefits-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .benefits-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .benefits-list li i {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(2, 6, 23, 0.9);
+            color: white;
+            padding: 3rem 1rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--light);
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                margin: 1rem auto;
+            }
+            
+            .form-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .form-title {
+                font-size: 1.75rem;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .benefits-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animações de entrada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Mensagens */
+        .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .message-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+        }
+
+        .message-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fundo com elementos flutuantes -->
+    <div class="floating-background">
+        <div class="floating-element element-1">🏢</div>
+        <div class="floating-element element-2">💼</div>
+        <div class="floating-element element-3">👥</div>
+        <div class="floating-element element-4">📊</div>
+        <div class="floating-element element-5">🤝</div>
+    </div>
+
+    <!-- Partículas animadas -->
+    <div class="particles" id="particles-container"></div>
+
+    <header>
+        <div class="header-content">
+            <h1>Cadastro de Empresas</h1>
+            <p>Junte-se à nossa rede e encontre os talentos que sua empresa precisa</p>
+            <p style="font-size: 0.95rem; color: var(--accent);">Preencha o formulário abaixo para cadastrar sua empresa em nossa plataforma</p>
+        </div>
+    </header>
+
+    <div class="form-container fade-in">
+        <div class="benefits-section">
+            <h3 class="benefits-title"><i class="fas fa-star"></i> Benefícios para Empresas</h3>
+            <ul class="benefits-list">
+                <li><i class="fas fa-check"></i> Acesso a talentos qualificados</li>
+                <li><i class="fas fa-check"></i> Processo seletivo simplificado</li>
+                <li><i class="fas fa-check"></i> Perfis pré-selecionados</li>
+                <li><i class="fas fa-check"></i> Suporte dedicado</li>
+                <li><i class="fas fa-check"></i> Custo zero de cadastro</li>
+                <li><i class="fas fa-check"></i> Match automático com candidatos</li>
+            </ul>
+        </div>
+
+        <div class="form-card">
+            <h2 class="form-title">Cadastro da Empresa</h2>
+            
+            <form id="empresaForm">
+                <!-- Dados da Empresa -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-building"></i> Dados da Empresa</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="razao_social" class="form-label">Razão Social *</label>
+                            <input type="text" id="razao_social" name="razao_social" class="form-input" required placeholder="Nome legal da empresa">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="nome_fantasia" class="form-label">Nome Fantasia *</label>
+                            <input type="text" id="nome_fantasia" name="nome_fantasia" class="form-input" required placeholder="Nome comercial da empresa">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cnpj" class="form-label">CNPJ *</label>
+                            <input type="text" id="cnpj" name="cnpj" class="form-input" required placeholder="00.000.000/0000-00">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="segmento" class="form-label">Segmento *</label>
+                            <select id="segmento" name="segmento" class="form-select" required>
+                                <option value="">Selecione o segmento</option>
+                                <option value="tecnologia">Tecnologia</option>
+                                <option value="comercio">Comércio</option>
+                                <option value="industria">Indústria</option>
+                                <option value="servicos">Serviços</option>
+                                <option value="saude">Saúde</option>
+                                <option value="educacao">Educação</option>
+                                <option value="construcao">Construção Civil</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tamanho_empresa" class="form-label">Porte da Empresa *</label>
+                            <select id="tamanho_empresa" name="tamanho_empresa" class="form-select" required>
+                                <option value="">Selecione o porte</option>
+                                <option value="mei">MEI</option>
+                                <option value="pequena">Pequena</option>
+                                <option value="media">Média</option>
+                                <option value="grande">Grande</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ano_fundacao" class="form-label">Ano de Fundação</label>
+                            <input type="number" id="ano_fundacao" name="ano_fundacao" class="form-input" placeholder="Ex: 2010" min="1900" max="2024">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contato -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-address-book"></i> Informações de Contato</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email" class="form-label">E-mail Corporativo *</label>
+                            <input type="email" id="email" name="email" class="form-input" required placeholder="contato@empresa.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefone" class="form-label">Telefone *</label>
+                            <input type="tel" id="telefone" name="telefone" class="form-input" required placeholder="(11) 99999-9999">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="site" class="form-label">Site</label>
+                            <input type="url" id="site" name="site" class="form-input" placeholder="https://www.empresa.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="linkedin" class="form-label">LinkedIn</label>
+                            <input type="url" id="linkedin" name="linkedin" class="form-input" placeholder="https://linkedin.com/company/empresa">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endereco" class="form-label">Endereço Completo *</label>
+                        <input type="text" id="endereco" name="endereco" class="form-input" required placeholder="Rua, número, bairro, cidade - Estado">
+                    </div>
+                </div>
+
+                <!-- Vagas e Necessidades -->
+                <div class="form-section">
+                    <h3 class="section-title"><i class="fas fa-briefcase"></i> Vagas e Necessidades</h3>
+
+                    <div class="form-group">
+                        <label for="areas_contratacao" class="form-label">Áreas de Interesse para Contratação *</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="areas_contratacao" value="tecnologia" class="checkbox-input">
+                                Tecnologia
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="areas_contratacao" value="administrativo" class="checkbox-input">
+                                Administrativo
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="areas_contratacao" value="vendas" class="checkbox-input">
+                                Vendas
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="areas_contratacao" value="marketing" class="checkbox-input">
+                                Marketing
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="areas_contratacao" value="rh" class="checkbox-input">
+                                Recursos Humanos
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="areas_contratacao" value="operacional" class="checkbox-input">
+                                Operacional
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vagas_imediata" class="form-label">Vagas Imediatas *</label>
+                            <select id="vagas_imediata" name="vagas_imediata" class="form-select" required>
+                                <option value="">Quantidade de vagas</option>
+                                <option value="1-5">1-5 vagas</option>
+                                <option value="6-15">6-15 vagas</option>
+                                <option value="16-30">16-30 vagas</option>
+                                <option value="31+">Mais de 30 vagas</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tipo_contratacao" class="form-label">Tipo de Contratação Preferencial</label>
+                            <select id="tipo_contratacao" name="tipo_contratacao" class="form-select">
+                                <option value="">Selecione</option>
+                                <option value="clt">CLT</option>
+                                <option value="pj">PJ</option>
+                                <option value="estagio">Estágio</option>
+                                <option value="aprendiz">Aprendiz</option>
+                                <option value="temporario">Temporário</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descricao_empresa" class="form-label">Sobre a Empresa</label>
+                        <textarea id="descricao_empresa" name="descricao_empresa" class="form-textarea" placeholder="Descreva sua empresa, missão, valores e cultura organizacional..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Termos e Condições -->
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="termos" class="checkbox-input" required>
+                        Concordo com os <a href="#" style="color: var(--secondary);">termos e condições</a> e autorizo o uso dos dados para matching com candidatos *
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="newsletter" class="checkbox-input">
+                        Desejo receber newsletters com candidatos compatíveis e novidades da plataforma
+                    </label>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-building"></i> Cadastrar Empresa
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="limparFormulario()">
+                        <i class="fas fa-eraser"></i> Limpar Formulário
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Para Empresas</h3>
+                <p>Conectamos sua empresa aos melhores talentos do mercado, agilizando o processo de recrutamento e seleção.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>Email: empresas@plataforma.org</p>
+                <p>Telefone: (11) 99999-9999</p>
+                <p>LinkedIn: /plataforma-empresas</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <p><a href="https://bernadogit.github.io/git.hub.desemprego/" style="color: var(--secondary); text-decoration: none;">Site Principal</a></p>
+                <p><a href="https://bernadogit.github.io/github.cadastro/" style="color: var(--secondary); text-decoration: none;">Cadastro de Candidatos</a></p>
+                <p><a href="#" style="color: var(--secondary); text-decoration: none;">Política de Privacidade</a></p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 - Plataforma de Cadastro para Empresas. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Criar partículas animadas
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 25;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 4 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = `${Math.random() * 100}vh`;
+                
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Limpar formulário
+        function limparFormulario() {
+            document.getElementById('empresaForm').reset();
+        }
+
+        // Máscaras
+        function aplicarMascaras() {
+            // Máscara de CNPJ
+            const cnpjInput = document.getElementById('cnpj');
+            cnpjInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 14) value = value.substring(0, 14);
+                
+                if (value.length > 12) {
+                    value = value.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5');
+                } else if (value.length > 8) {
+                    value = value.replace(/^(\d{2})(\d{3})(\d{3})(\d{0,4})/, '$1.$2.$3/$4');
+                } else if (value.length > 5) {
+                    value = value.replace(/^(\d{2})(\d{3})(\d{0,3})/, '$1.$2.$3');
+                } else if (value.length > 2) {
+                    value = value.replace(/^(\d{2})(\d{0,3})/, '$1.$2');
+                }
+                
+                e.target.value = value;
+            });
+
+            // Máscara de telefone
+            const telefoneInput = document.getElementById('telefone');
+            telefoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 11) value = value.substring(0, 11);
+                
+                if (value.length > 10) {
+                    value = value.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+                } else if (value.length > 6) {
+                    value = value.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+                } else if (value.length > 2) {
+                    value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+                } else if (value.length > 0) {
+                    value = value.replace(/^(\d{0,2})/, '($1');
+                }
+                
+                e.target.value = value;
+            });
+        }
+
+        // Validação do formulário
+        document.getElementById('empresaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validação básica
+            const razaoSocial = document.getElementById('razao_social').value;
+            const nomeFantasia = document.getElementById('nome_fantasia').value;
+            const cnpj = document.getElementById('cnpj').value;
+            const segmento = document.getElementById('segmento').value;
+            const tamanhoEmpresa = document.getElementById('tamanho_empresa').value;
+            const email = document.getElementById('email').value;
+            const telefone = document.getElementById('telefone').value;
+            const endereco = document.getElementById('endereco').value;
+            const vagasImediata = document.getElementById('vagas_imediata').value;
+            const termos = document.querySelector('input[name="termos"]').checked;
+            
+            if (!razaoSocial || !nomeFantasia || !cnpj || !segmento || !tamanhoEmpresa || 
+                !email || !telefone || !endereco || !vagasImediata || !termos) {
+                alert('Por favor, preencha todos os campos obrigatórios (*)');
+                return;
+            }
+
+            // Validação de CNPJ (formato básico)
+            if (cnpj.replace(/\D/g, '').length !== 14) {
+                alert('Por favor, insira um CNPJ válido (14 dígitos)');
+                return;
+            }
+
+            // Simular envio do formulário
+            alert('Cadastro da empresa enviado com sucesso! Nossa equipe entrará em contato em até 24 horas.');
+            limparFormulario();
+        });
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            aplicarMascaras();
+        });
+    </script>
+</body>
+</html>
